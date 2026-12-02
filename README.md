@@ -1,9 +1,9 @@
-# Customer Support Intelligence — Phase 1
+# Customer Support Intelligence — Phase 1 and Knowledge Ingestion M1
 
 Phase 1 ingests the official Banking77 train/test CSV files, validates and
 cleans utterances without changing their source text, persists them to SQLite,
 and trains a reproducible TF-IDF + Logistic Regression classifier. It does not
-include an API, RAG, or LLM integration.
+include an API, embeddings, vector search, RAG, or LLM integration.
 
 ## Requirements
 
@@ -42,6 +42,41 @@ upstream commit, and ingest them:
 alembic upgrade head
 csi ingest
 ```
+
+## Knowledge document ingestion (M1)
+
+Place one `.txt` or `.md` file at a time under
+`data/raw/knowledge_base/`, then pass its relative path to the CLI:
+
+```powershell
+New-Item -ItemType Directory -Force data\raw\knowledge_base
+csi ingest-document cards\card_blocked.md
+```
+
+Ingestion leaves source files unchanged, accepts strict UTF-8 (with or without
+a UTF-8 BOM), and rejects empty files, unsupported extensions, files over
+2,000,000 bytes, paths outside the knowledge root, and symlinks/reparse points.
+The `knowledge_documents` table tracks source identity; each changed version is
+appended to `knowledge_document_revisions`. Re-ingesting the current content
+returns its existing revision without creating another one. A failed
+transaction leaves prior revisions intact.
+
+The stored SHA-256 is calculated from original file bytes. Extracted text is
+stored separately with Unicode NFC normalization and LF line endings, preserving
+paragraph and heading boundaries. Source-key rules are: `/` and `\` input
+separators resolve to the same canonical relative path; Unicode is normalized
+to NFC; case is preserved rather than blindly lowercased. On Windows, the key
+uses the canonical path returned for the opened file, so case aliases on
+case-insensitive filesystems resolve to the same source while case-sensitive
+directories can retain distinct names.
+
+The CLI opens files without following a final reparse point, rejects reparse
+points in path components, checks resolved-root containment, and rechecks file
+identity and metadata around reading and before committing. Windows opens deny
+concurrent write/delete sharing while the file is being ingested. SQLite uses
+an immediate write transaction to serialize revision allocation; database
+uniqueness constraints prevent duplicate revision numbers on other supported
+SQLAlchemy backends.
 
 Train from the official training split only. Training creates a stratified
 validation split from that training data and records its seed and configuration:

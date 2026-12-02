@@ -110,3 +110,71 @@ class EvaluationResultRecord(Base):
 
     training_run: Mapped[TrainingRunRecord] = relationship(back_populates="evaluations")
 
+
+class KnowledgeDocumentRecord(Base):
+    __tablename__ = "knowledge_documents"
+    __table_args__ = (
+        CheckConstraint(
+            "length(trim(source_key)) > 0", name="ck_knowledge_document_source_key"
+        ),
+        CheckConstraint(
+            "length(trim(relative_path)) > 0",
+            name="ck_knowledge_document_relative_path",
+        ),
+        UniqueConstraint("source_key", name="uq_knowledge_document_source_key"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    source_key: Mapped[str] = mapped_column(String(1024), nullable=False)
+    relative_path: Mapped[str] = mapped_column(String(1024), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+    revisions: Mapped[list["KnowledgeDocumentRevisionRecord"]] = relationship(
+        back_populates="document",
+        cascade="all, delete-orphan",
+        order_by="KnowledgeDocumentRevisionRecord.revision",
+    )
+
+
+class KnowledgeDocumentRevisionRecord(Base):
+    __tablename__ = "knowledge_document_revisions"
+    __table_args__ = (
+        CheckConstraint("revision > 0", name="ck_knowledge_document_revision_positive"),
+        CheckConstraint("byte_size > 0", name="ck_knowledge_document_revision_size"),
+        CheckConstraint(
+            "length(sha256) = 64", name="ck_knowledge_document_revision_sha256"
+        ),
+        CheckConstraint(
+            "media_type IN ('text/plain', 'text/markdown')",
+            name="ck_knowledge_document_revision_media_type",
+        ),
+        CheckConstraint(
+            "length(trim(normalized_text)) > 0",
+            name="ck_knowledge_document_revision_text",
+        ),
+        UniqueConstraint(
+            "document_id", "revision", name="uq_knowledge_document_revision"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    document_id: Mapped[int] = mapped_column(
+        ForeignKey("knowledge_documents.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    revision: Mapped[int] = mapped_column(Integer, nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
+    media_type: Mapped[str] = mapped_column(String(50), nullable=False)
+    encoding: Mapped[str] = mapped_column(String(20), nullable=False)
+    normalization_version: Mapped[str] = mapped_column(String(50), nullable=False)
+    normalized_text: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+    document: Mapped[KnowledgeDocumentRecord] = relationship(back_populates="revisions")
+

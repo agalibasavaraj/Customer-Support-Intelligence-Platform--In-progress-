@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
 from typing import Sequence
@@ -12,6 +13,10 @@ from customer_support_intelligence.config import (
     Settings,
 )
 from customer_support_intelligence.data.ingestion import ingest_banking77_files
+from customer_support_intelligence.data.knowledge_ingestion import (
+    KnowledgeDocumentError,
+    ingest_knowledge_document,
+)
 from customer_support_intelligence.data.sources import download_banking77
 from customer_support_intelligence.db.models import UtteranceRecord
 from customer_support_intelligence.db.repositories import (
@@ -20,6 +25,9 @@ from customer_support_intelligence.db.repositories import (
     get_training_run,
     get_utterances,
     save_evaluation,
+)
+from customer_support_intelligence.db.knowledge_repositories import (
+    ConcurrentDocumentRevisionError,
 )
 from customer_support_intelligence.db.session import create_session_factory
 from customer_support_intelligence.ml.evaluate import evaluate_model
@@ -77,6 +85,14 @@ def _build_parser() -> argparse.ArgumentParser:
 
     commands.add_parser("download", help="Download the pinned Banking77 source files")
     commands.add_parser("ingest", help="Validate and persist Banking77 in SQLite")
+    document_parser = commands.add_parser(
+        "ingest-document",
+        help="Validate and persist one .txt or .md knowledge document",
+    )
+    document_parser.add_argument(
+        "source_path",
+        help="Path relative to data/raw/knowledge_base",
+    )
 
     train_parser = commands.add_parser("train", help="Train from the official training split")
     train_parser.add_argument(
@@ -137,6 +153,22 @@ def _ingest(settings: Settings) -> int:
             revision=files.provenance.revision,
             source_url=files.provenance.source_url,
         )
+    print(json.dumps(summary.__dict__, indent=2, sort_keys=True))
+    return 0
+
+
+def _ingest_document(settings: Settings, source_path: str) -> int:
+    factory = create_session_factory(settings.database_url)
+    try:
+        with factory() as session:
+            summary = ingest_knowledge_document(
+                session,
+                settings.data_dir / "raw" / "knowledge_base",
+                source_path,
+            )
+    except (KnowledgeDocumentError, ConcurrentDocumentRevisionError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     print(json.dumps(summary.__dict__, indent=2, sort_keys=True))
     return 0
 
@@ -297,6 +329,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _download(settings)
     if args.command == "ingest":
         return _ingest(settings)
+    if args.command == "ingest-document":
+        return _ingest_document(settings, args.source_path)
     if args.command == "train":
         return _train(
             settings,

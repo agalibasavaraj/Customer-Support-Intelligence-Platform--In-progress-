@@ -48,3 +48,29 @@ def test_cli_default_model_version_uses_new_version():
 
     assert args.model_version == "1.0.1"
 
+
+def test_document_ingestion_cli_does_not_echo_document_content(
+    tmp_path, session_factory, monkeypatch, capsys
+):
+    settings = Settings(
+        database_url=f"sqlite:///{tmp_path / 'unused.db'}",
+        data_dir=tmp_path / "data",
+        model_dir=tmp_path / "models",
+    )
+    root = settings.data_dir / "raw" / "knowledge_base"
+    root.mkdir(parents=True)
+    secret_text = "private account details 123456789"
+    (root / "guide.txt").write_text(secret_text, encoding="utf-8")
+    monkeypatch.setattr(cli, "create_session_factory", lambda _url: session_factory)
+    monkeypatch.setattr(
+        cli.Settings,
+        "from_environment",
+        classmethod(lambda _cls: settings),
+    )
+
+    assert cli.main(["ingest-document", "guide.txt"]) == 0
+
+    output = capsys.readouterr().out
+    assert "ingested" in output
+    assert secret_text not in output
+
