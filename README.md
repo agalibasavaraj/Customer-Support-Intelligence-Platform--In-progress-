@@ -78,6 +78,30 @@ an immediate write transaction to serialize revision allocation; database
 uniqueness constraints prevent duplicate revision numbers on other supported
 SQLAlchemy backends.
 
+## Document chunking (M2.1)
+
+The pure-Python chunker accepts normalized document text plus its document ID,
+revision ID, source path, and media type. Markdown chunks retain heading
+breadcrumbs parsed from ATX and Setext headings; heading-like lines inside
+fenced code are content. Plain-text files are split at paragraph boundaries
+without inferred headings. Chunks are deterministic and carry stable ordering
+and revision-specific SHA-256 IDs. This stage does not persist chunks or
+generate embeddings. Repeated text at distinct source positions is retained as
+separate ordered windows rather than removed by content-based deduplication,
+so overlap context and source occurrences are not silently lost.
+
+Chunk size and overlap are **character limits, not token limits**. The default
+maximum is 2,000 Unicode code points and the default overlap is 200 characters;
+configuration can lower these values but cannot exceed either limit. The
+maximum applies to each chunk's text (`DocumentChunk.text`); heading
+breadcrumbs are separate provenance metadata. Overlap is kept within a
+Markdown section, capped by source-window length for shorter chunks to ensure
+forward progress, and omitted when no safe whitespace boundary exists. Chunk
+records do not include source offsets, so repeated text can make a visible
+suffix/prefix match appear longer than the actual positional overlap. Adding
+offsets is deferred to a future provenance enhancement. Model token limits will
+need separate handling when embeddings are introduced.
+
 Train from the official training split only. Training creates a stratified
 validation split from that training data and records its seed and configuration:
 
