@@ -1,0 +1,112 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class DatasetProvenanceRecord(Base):
+    __tablename__ = "dataset_provenance"
+    __table_args__ = (
+        UniqueConstraint(
+            "dataset_name", "revision", "checksum", name="uq_dataset_revision_checksum"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    dataset_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    revision: Mapped[str] = mapped_column(String(100), nullable=False)
+    source_url: Mapped[str] = mapped_column(Text, nullable=False)
+    checksum: Mapped[str] = mapped_column(String(64), nullable=False)
+    train_checksum: Mapped[str] = mapped_column(String(64), nullable=False)
+    test_checksum: Mapped[str] = mapped_column(String(64), nullable=False)
+    row_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+    utterances: Mapped[list["UtteranceRecord"]] = relationship(
+        back_populates="dataset", cascade="all, delete-orphan"
+    )
+
+
+class UtteranceRecord(Base):
+    __tablename__ = "utterances"
+    __table_args__ = (
+        UniqueConstraint(
+            "dataset_id", "split", "source_row", name="uq_utterance_source_position"
+        ),
+        CheckConstraint("split IN ('train', 'test')", name="ck_utterance_split"),
+        CheckConstraint("source_row >= 0", name="ck_utterance_source_row"),
+        CheckConstraint(
+            "length(trim(original_text)) > 0", name="ck_utterance_original_nonblank"
+        ),
+        CheckConstraint(
+            "length(trim(cleaned_text)) > 0", name="ck_utterance_cleaned_nonblank"
+        ),
+        CheckConstraint("length(trim(intent)) > 0", name="ck_utterance_intent_nonblank"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    dataset_id: Mapped[int] = mapped_column(
+        ForeignKey("dataset_provenance.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    split: Mapped[str] = mapped_column(String(10), nullable=False)
+    source_row: Mapped[int] = mapped_column(Integer, nullable=False)
+    original_text: Mapped[str] = mapped_column(Text, nullable=False)
+    cleaned_text: Mapped[str] = mapped_column(Text, nullable=False)
+    intent: Mapped[str] = mapped_column(String(100), nullable=False)
+
+    dataset: Mapped[DatasetProvenanceRecord] = relationship(back_populates="utterances")
+
+
+class TrainingRunRecord(Base):
+    __tablename__ = "training_runs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    dataset_id: Mapped[int] = mapped_column(
+        ForeignKey("dataset_provenance.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    model_version: Mapped[str] = mapped_column(String(100), nullable=False)
+    config_json: Mapped[str] = mapped_column(Text, nullable=False)
+    validation_metrics_json: Mapped[str] = mapped_column(Text, nullable=False)
+    artifact_path: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+    evaluations: Mapped[list["EvaluationResultRecord"]] = relationship(
+        back_populates="training_run", cascade="all, delete-orphan"
+    )
+
+
+class EvaluationResultRecord(Base):
+    __tablename__ = "evaluation_results"
+    __table_args__ = (
+        UniqueConstraint("training_run_id", "split", name="uq_evaluation_run_split"),
+        CheckConstraint("split IN ('validation', 'test')", name="ck_evaluation_split"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    training_run_id: Mapped[int] = mapped_column(
+        ForeignKey("training_runs.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    split: Mapped[str] = mapped_column(String(10), nullable=False)
+    metrics_json: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+    training_run: Mapped[TrainingRunRecord] = relationship(back_populates="evaluations")
+

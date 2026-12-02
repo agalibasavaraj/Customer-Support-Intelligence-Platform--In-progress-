@@ -1,0 +1,124 @@
+# Customer Support Intelligence — Phase 1
+
+Phase 1 ingests the official Banking77 train/test CSV files, validates and
+cleans utterances without changing their source text, persists them to SQLite,
+and trains a reproducible TF-IDF + Logistic Regression classifier. It does not
+include an API, RAG, or LLM integration.
+
+## Requirements
+
+- Windows (or another supported platform)
+- Python 3.11
+
+From `C:\Projects\customer-support-intelligence`, create and activate a local
+virtual environment, then install the project:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+uv sync --locked --extra dev
+```
+
+`uv.lock` pins the resolved dependency graph. `uv sync` installs into the
+project-local `.venv`; no global Python packages are needed. `.env.example`
+contains only safe local defaults and is not loaded automatically. Put
+credentials only in an untracked local environment file or process environment.
+
+Before creating commits, scan the working directory for secrets:
+
+```powershell
+gitleaks dir --redact .
+```
+
+Install Gitleaks using its official distribution instructions; it is not a
+Python project dependency. Review findings before committing.
+
+## Reproduce the pipeline
+
+Apply the versioned schema migration, download the source files from the pinned
+upstream commit, and ingest them:
+
+```powershell
+alembic upgrade head
+csi ingest
+```
+
+Train from the official training split only. Training creates a stratified
+validation split from that training data and records its seed and configuration:
+
+```powershell
+csi train --model-version 1.0.1
+```
+
+Review the validation metrics, then evaluate the frozen model on the official
+test split only for final evaluation:
+
+```powershell
+csi evaluate --split test --final-evaluation
+```
+
+To evaluate validation results again, use `csi evaluate --split validation`.
+The official test split is never supplied to training or used to select model
+configuration.
+
+Run the local tests without downloading Banking77:
+
+```powershell
+python -m pytest
+```
+
+Useful commands:
+
+```powershell
+csi download
+csi ingest
+csi train --model-version 1.0.1 --random-state 42
+csi evaluate --split validation
+csi evaluate --split test --final-evaluation
+csi predict --model-version 1.0.1 --text "I lost my bank card"
+```
+
+Use a new model version when retraining; existing versions are never overwritten.
+Legacy artifacts without a SHA-256 manifest are rejected and must not be loaded.
+
+The database URL can be overridden with `CSI_DATABASE_URL`. By default, the
+SQLite database is `data/customer_support.db`; downloaded source files are
+stored in `data/raw/banking77/`, and model artifacts are written to `models/`.
+These generated data and model files are ignored by Git.
+
+## Dataset provenance and validation
+
+The data source is the `banking_data/train.csv` and `banking_data/test.csv`
+files in `PolyAI-LDN/task-specific-datasets`, pinned to commit
+`57ec275d8078af65b7731c2a98be812d844a6d6b`. The source URL and SHA-256 for
+each original CSV and the combined dataset checksum are recorded with the
+dataset in SQLite. The commit-pinned URLs make the source revision explicit;
+checksums are computed from the downloaded bytes.
+
+Original text and labels are stored unchanged. A normalized `cleaned_text`
+value is stored separately. Ingestion validates both splits before writing;
+any missing columns, invalid labels/splits, or null/blank utterances raise a
+validation error with row details and prevent partial ingestion. Re-running
+ingestion of the same checksum is idempotent.
+
+## Model reproducibility
+
+Each artifact contains the complete fitted scikit-learn `Pipeline` (TF-IDF
+vectorizer and Logistic Regression classifier), training metadata, and a
+sidecar SHA-256 manifest. The manifest detects artifact changes only while the
+manifest itself remains trusted; SHA-256 alone does not establish authenticity
+if an attacker can replace both files. **Never load joblib artifacts from
+untrusted sources:** joblib uses Python serialization and loading a malicious
+artifact can execute code.
+
+Model versions must use `MAJOR.MINOR.PATCH` with an optional prerelease suffix.
+Artifacts are loaded only by model version from the managed `models/` directory.
+Metadata records the dataset revision/checksum, split seed and indices, full
+training configuration, runtime Python/NumPy/pandas/joblib/SciPy/scikit-learn
+versions, and validation metrics. Training-run configuration and evaluation
+results are also stored in the database. Each evaluation writes the full
+classification report and confusion matrix to
+`models\<model_version>.<split>.run-<run_id>.json`; terminal output stays
+limited to aggregate metrics. Features remain sparse; TF-IDF uses `float32`
+values and a bounded vocabulary by default.
+
