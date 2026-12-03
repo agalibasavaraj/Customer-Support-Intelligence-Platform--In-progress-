@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import Session
@@ -53,11 +54,30 @@ class EmbeddingPersistenceSummary:
     existing_embeddings: int
 
 
+@dataclass(frozen=True)
+class StoredChunkEmbedding:
+    model_id: int
+    chunk_id: str
+    document_id: int
+    revision_id: int
+    source_path: str
+    heading_breadcrumb: str | None
+    chunk_index: int
+    text: str
+    character_count: int
+    token_count: int
+    vector: NDArray[np.float32]
+
+
 class EmbeddingConflictError(RuntimeError):
     pass
 
 
 class ConcurrentEmbeddingWriteError(EmbeddingConflictError):
+    pass
+
+
+class StoredEmbeddingIntegrityError(RuntimeError):
     pass
 
 
@@ -451,3 +471,173 @@ def persist_chunk_embeddings(
                 "The SQLite database is busy; retry the embedding write"
             ) from exc
         raise
+
+
+def load_embeddings_for_model(
+    session: Session,
+    *,
+    model_id: int,
+) -> tuple[StoredChunkEmbedding, ...]:
+    if isinstance(model_id, bool) or not isinstance(model_id, int) or model_id < 1:
+        raise ValueError("model_id must be a positive integer")
+
+    statement = (
+        select(
+            EmbeddingModelRecord,
+            ChunkEmbeddingRecord,
+            KnowledgeChunkRecord,
+            KnowledgeDocumentRevisionRecord,
+            KnowledgeDocumentRecord,
+        )
+        .select_from(EmbeddingModelRecord)
+        .outerjoin(
+            ChunkEmbeddingRecord,
+            ChunkEmbeddingRecord.model_id == EmbeddingModelRecord.id,
+        )
+        .outerjoin(
+            KnowledgeChunkRecord,
+            KnowledgeChunkRecord.id == ChunkEmbeddingRecord.chunk_record_id,
+        )
+        .outerjoin(
+            KnowledgeDocumentRevisionRecord,
+            KnowledgeDocumentRevisionRecord.id == KnowledgeChunkRecord.revision_id,
+        )
+        .outerjoin(
+            KnowledgeDocumentRecord,
+            KnowledgeDocumentRecord.id
+            == KnowledgeDocumentRevisionRecord.document_id,
+        )
+        .where(EmbeddingModelRecord.id == model_id)
+        .order_by(KnowledgeChunkRecord.chunk_id)
+    )
+
+    with session.begin():
+        rows = session.execute(statement).all()
+        if not rows:
+            raise LookupError(f"Unknown embedding model: {model_id}")
+
+        model_record = rows[0][0]
+        if (
+            isinstance(model_record.embedding_dimension, bool)
+            or not isinstance(model_record.embedding_dimension, int)
+            or model_record.embedding_dimension < 1
+        ):
+            raise StoredEmbeddingIntegrityError(
+                f"Embedding model {model_id} has an invalid dimension"
+            )
+        if model_record.vector_format != _VECTOR_FORMAT:
+            raise StoredEmbeddingIntegrityError(
+                f"Embedding model {model_id} uses an unsupported vector format"
+            )
+
+        stored: list[StoredChunkEmbedding] = []
+        for current_model, embedding, chunk, revision, document in rows:
+            if current_model.id != model_record.id:
+                raise StoredEmbeddingIntegrityError(
+                    "Embedding query returned inconsistent model records"
+                )
+            if embedding is None:
+                if any(value is not None for value in (chunk, revision, document)):
+                    raise StoredEmbeddingIntegrityError(
+                        f"Embedding model {model_id} has incomplete chunk provenance"
+                    )
+                continue
+            if chunk is None or revision is None or document is None:
+                raise StoredEmbeddingIntegrityError(
+                    f"Embedding {embedding.id} has incomplete chunk provenance"
+                )
+            if (
+                chunk.revision_id != revision.id
+                or revision.document_id != document.id
+                or not isinstance(document.relative_path, str)
+                or not document.relative_path.strip()
+            ):
+                raise StoredEmbeddingIntegrityError(
+                    f"Embedding {embedding.id} has inconsistent document provenance"
+                )
+            if (
+                isinstance(embedding.dimension, bool)
+                or not isinstance(embedding.dimension, int)
+                or embedding.dimension != model_record.embedding_dimension
+            ):
+                raise StoredEmbeddingIntegrityError(
+                    f"Embedding {embedding.id} dimension does not match model {model_id}"
+                )
+
+            vector_data = embedding.vector_data
+            if not isinstance(vector_data, (bytes, bytearray, memoryview)):
+                raise StoredEmbeddingIntegrityError(
+                    f"Embedding {embedding.id} vector data is not binary"
+                )
+            vector_bytes = bytes(vector_data)
+            expected_byte_length = model_record.embedding_dimension * 4
+            if len(vector_bytes) != expected_byte_length:
+                raise StoredEmbeddingIntegrityError(
+                    f"Embedding {embedding.id} has {len(vector_bytes)} vector bytes; "
+                    f"expected {expected_byte_length}"
+                )
+            if (
+                not isinstance(embedding.vector_sha256, str)
+                or not _SHA256.fullmatch(embedding.vector_sha256)
+                or hashlib.sha256(vector_bytes).hexdigest()
+                != embedding.vector_sha256
+            ):
+                raise StoredEmbeddingIntegrityError(
+                    f"Embedding {embedding.id} vector SHA-256 digest is invalid"
+                )
+
+            vector = np.frombuffer(vector_bytes, dtype=np.dtype("<f4")).copy()
+            if not np.isfinite(vector).all():
+                raise StoredEmbeddingIntegrityError(
+                    f"Embedding {embedding.id} contains non-finite vector values"
+                )
+            if (
+                not isinstance(chunk.text, str)
+                or not chunk.text.strip()
+                or chunk.character_count != len(chunk.text)
+                or isinstance(chunk.chunk_index, bool)
+                or not isinstance(chunk.chunk_index, int)
+                or chunk.chunk_index < 0
+                or (
+                    chunk.heading_breadcrumb is not None
+                    and not isinstance(chunk.heading_breadcrumb, str)
+                )
+                or not isinstance(chunk.token_count, int)
+                or isinstance(chunk.token_count, bool)
+                or chunk.token_count < 1
+            ):
+                raise StoredEmbeddingIntegrityError(
+                    f"Chunk {chunk.chunk_id} has inconsistent text metadata"
+                )
+            if (
+                not isinstance(chunk.chunk_id, str)
+                or not _SHA256.fullmatch(chunk.chunk_id)
+                or chunk.chunk_id
+                != _chunk_digest(
+                    document.id,
+                    revision.id,
+                    chunk.chunk_index,
+                    chunk.heading_breadcrumb,
+                    chunk.text,
+                )
+            ):
+                raise StoredEmbeddingIntegrityError(
+                    f"Chunk {chunk.chunk_id} identity conflicts with its provenance "
+                    "or content"
+                )
+            stored.append(
+                StoredChunkEmbedding(
+                    model_id=model_record.id,
+                    chunk_id=chunk.chunk_id,
+                    document_id=document.id,
+                    revision_id=revision.id,
+                    source_path=document.relative_path,
+                    heading_breadcrumb=chunk.heading_breadcrumb,
+                    chunk_index=chunk.chunk_index,
+                    text=chunk.text,
+                    character_count=chunk.character_count,
+                    token_count=chunk.token_count,
+                    vector=vector,
+                )
+            )
+        return tuple(stored)

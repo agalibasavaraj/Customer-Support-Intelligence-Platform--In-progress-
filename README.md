@@ -219,3 +219,17 @@ transaction. On SQLite, identical concurrent writes serialize: both callers
 normally succeed, with one inserting and the other returning the existing
 records. If a SQLite lock or uniqueness race prevents completion, the repository
 raises `ConcurrentEmbeddingWriteError` so the caller can retry.
+
+## Persisted embedding reads (M2.3.1)
+
+`load_embeddings_for_model(session, *, model_id)` reads all stored embeddings
+for exactly the supplied model ID in one database read transaction. It returns
+`StoredChunkEmbedding` records with decoded little-endian `float32` vectors,
+chunk text and ID, document and revision IDs, source path, and heading metadata.
+Call it with a fresh, idle SQLAlchemy session; like the existing repository
+methods, it owns the transaction and cannot be nested inside an active session
+transaction.
+An existing model with no embeddings returns an empty tuple; an unknown model ID
+raises `LookupError`. Invalid vector digests, byte lengths, dimensions, or
+provenance raise `StoredEmbeddingIntegrityError`. This read operation does not
+encode queries, rank results, or perform candidate filtering.
