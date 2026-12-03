@@ -7,6 +7,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
@@ -177,4 +178,145 @@ class KnowledgeDocumentRevisionRecord(Base):
     )
 
     document: Mapped[KnowledgeDocumentRecord] = relationship(back_populates="revisions")
+    chunks: Mapped[list["KnowledgeChunkRecord"]] = relationship(
+        back_populates="revision",
+        cascade="all, delete-orphan",
+    )
+
+
+class EmbeddingModelRecord(Base):
+    __tablename__ = "embedding_models"
+    __table_args__ = (
+        CheckConstraint(
+            "length(trim(model_name)) > 0", name="ck_embedding_model_name"
+        ),
+        CheckConstraint(
+            "length(trim(model_revision)) > 0", name="ck_embedding_model_revision"
+        ),
+        CheckConstraint(
+            "length(trim(fastembed_version)) > 0",
+            name="ck_embedding_model_fastembed_version",
+        ),
+        CheckConstraint(
+            "length(model_manifest_sha256) = 64",
+            name="ck_embedding_model_manifest_sha256",
+        ),
+        CheckConstraint(
+            "length(tokenizer_manifest_sha256) = 64",
+            name="ck_embedding_model_tokenizer_manifest_sha256",
+        ),
+        CheckConstraint(
+            "embedding_dimension > 0", name="ck_embedding_model_dimension"
+        ),
+        CheckConstraint(
+            "vector_format = 'float32-le'", name="ck_embedding_model_vector_format"
+        ),
+        CheckConstraint("length(config_json) > 0", name="ck_embedding_model_config"),
+        UniqueConstraint(
+            "model_name",
+            "model_revision",
+            "fastembed_version",
+            "model_manifest_sha256",
+            "tokenizer_manifest_sha256",
+            name="uq_embedding_model_identity",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    model_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    model_revision: Mapped[str] = mapped_column(String(255), nullable=False)
+    fastembed_version: Mapped[str] = mapped_column(String(50), nullable=False)
+    model_manifest_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    tokenizer_manifest_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    embedding_dimension: Mapped[int] = mapped_column(Integer, nullable=False)
+    vector_format: Mapped[str] = mapped_column(String(20), nullable=False)
+    config_json: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+    embeddings: Mapped[list["ChunkEmbeddingRecord"]] = relationship(
+        back_populates="model",
+    )
+
+
+class KnowledgeChunkRecord(Base):
+    __tablename__ = "knowledge_chunks"
+    __table_args__ = (
+        CheckConstraint("length(chunk_id) = 64", name="ck_knowledge_chunk_sha256"),
+        CheckConstraint("chunk_index >= 0", name="ck_knowledge_chunk_index"),
+        CheckConstraint(
+            "length(trim(text)) > 0", name="ck_knowledge_chunk_text"
+        ),
+        CheckConstraint(
+            "character_count > 0", name="ck_knowledge_chunk_character_count"
+        ),
+        CheckConstraint("token_count > 0", name="ck_knowledge_chunk_token_count"),
+        UniqueConstraint("chunk_id", name="uq_knowledge_chunk_sha256"),
+        UniqueConstraint(
+            "revision_id",
+            "chunk_index",
+            name="uq_knowledge_chunk_revision_index",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    revision_id: Mapped[int] = mapped_column(
+        ForeignKey("knowledge_document_revisions.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    chunk_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    chunk_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    heading_breadcrumb: Mapped[str | None] = mapped_column(Text, nullable=True)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    character_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    token_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+    revision: Mapped[KnowledgeDocumentRevisionRecord] = relationship(
+        back_populates="chunks"
+    )
+    embeddings: Mapped[list["ChunkEmbeddingRecord"]] = relationship(
+        back_populates="chunk",
+        cascade="all, delete-orphan",
+    )
+
+
+class ChunkEmbeddingRecord(Base):
+    __tablename__ = "chunk_embeddings"
+    __table_args__ = (
+        CheckConstraint("dimension > 0", name="ck_chunk_embedding_dimension"),
+        CheckConstraint(
+            "length(vector_sha256) = 64", name="ck_chunk_embedding_vector_sha256"
+        ),
+        UniqueConstraint(
+            "chunk_record_id",
+            "model_id",
+            name="uq_chunk_embedding_chunk_model",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    chunk_record_id: Mapped[int] = mapped_column(
+        ForeignKey("knowledge_chunks.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    model_id: Mapped[int] = mapped_column(
+        ForeignKey("embedding_models.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    dimension: Mapped[int] = mapped_column(Integer, nullable=False)
+    vector_data: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    vector_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now
+    )
+
+    chunk: Mapped[KnowledgeChunkRecord] = relationship(back_populates="embeddings")
+    model: Mapped[EmbeddingModelRecord] = relationship(back_populates="embeddings")
 
