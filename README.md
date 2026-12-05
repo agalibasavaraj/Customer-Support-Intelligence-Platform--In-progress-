@@ -248,3 +248,15 @@ An existing model with no embeddings returns an empty tuple; an unknown model ID
 raises `LookupError`. Invalid vector digests, byte lengths, dimensions, or
 provenance raise `StoredEmbeddingIntegrityError`. This read operation does not
 encode queries, rank results, or perform candidate filtering.
+
+## Similarity ranking (M2.3.2)
+
+Pass the query vector and results from `load_embeddings_for_model(...)` to
+`rank_similar_chunks(...)` in
+`customer_support_intelligence.rag.similarity` to rank the retrieved chunks by
+cosine similarity. Ranking preserves each stored chunk and its provenance.
+`top_k` defaults to 5; zero returns no results. Equal scores are ordered by
+chunk ID. Zero-magnitude vectors receive a finite score of `0.0`; invalid,
+non-finite, or dimension-mismatched vectors are rejected. Candidate records
+must come from one embedding model; this function does not encode queries or
+access the database itself.
