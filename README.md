@@ -188,16 +188,31 @@ FastEmbed. Normal imports and application startup do not load or download the
 model. Chunking uses the same tokenizer instance as FastEmbed inference, and
 embedded text is rejected if its count exceeds the 450-token chunk limit.
 
-Run the model smoke test explicitly to download the model into FastEmbed's local
-cache and verify tokenizer settings, actual inference input IDs, and output
-dimensions:
+Run the model smoke test to verify tokenizer settings, actual inference input IDs,
+artifact fingerprints, and embedding output. By default it is cache-only:
 
 ```powershell
-uv run --extra dev python -m customer_support_intelligence.rag.verify_bge_model --download
+uv run --extra dev python -m customer_support_intelligence.rag.verify_bge_model
 ```
 
-Omit `--download` to require an existing local model cache. This stage does not
-persist embeddings.
+The stable default cache is `%LOCALAPPDATA%\fastembed\cache` on Windows and
+`~/.cache/fastembed` on other platforms (or `$XDG_CACHE_HOME/fastembed` when
+`XDG_CACHE_HOME` is set). `FASTEMBED_CACHE_PATH` overrides that default, and an
+explicit `--cache-dir`/`cache_dir` takes precedence over the environment variable.
+The model loader is pinned to one verified Hugging Face snapshot revision and
+rejects missing or mismatched model/tokenizer SHA-256 fingerprints. Downloads
+are disabled by default and occur only when `allow_download=True` is explicitly
+passed (the smoke utility exposes this as `--download`).
+
+The encoder uses CPU execution, one ONNX thread, and a conservative batch size
+of 8 by default. `FastEmbedTextEncoder.persist_chunks(...)` embeds bounded
+batches and connects them to `persist_chunk_embeddings(...)`; it does not
+duplicate the existing transaction, idempotency, or conflict-validation logic.
+Each batch is a separate repository call and transaction. If a later batch
+fails, earlier successful batches remain committed; the operation is not
+all-or-nothing across the complete input. The adapter tests mock repository
+calls, while a separate offline SQLite integration test verifies this
+per-batch commit behavior.
 
 ## Embedding persistence
 
