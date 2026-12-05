@@ -260,3 +260,10 @@ chunk ID. Zero-magnitude vectors receive a finite score of `0.0`; invalid,
 non-finite, or dimension-mismatched vectors are rejected. Candidate records
 must come from one embedding model; this function does not encode queries or
 access the database itself.
+
+For database-backed ranking, call `retrieve_similar_chunks(session, ...)` in
+`customer_support_intelligence.rag.retrieval` with the selected `model_id` and
+an already available query vector. It loads only that model's stored embeddings
+and returns the ranker's scored chunk records with their provenance. The
+session must be fresh and idle; an unknown model raises `LookupError`, while a
+known model with no embeddings returns an empty tuple.
