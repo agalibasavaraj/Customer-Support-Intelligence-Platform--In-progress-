@@ -1,0 +1,124 @@
+﻿import numpy as np
+import pytest
+from tokenizers import AddedToken, Tokenizer, models, pre_tokenizers, processors
+
+import customer_support_intelligence.rag.embeddings as embeddings
+from customer_support_intelligence.rag.chunking import ChunkingConfig, chunk_document
+
+
+def _tokenizer():
+    tokenizer = Tokenizer(
+        models.WordLevel(
+            {"[UNK]": 0, "[CLS]": 1, "[SEP]": 2, "hello": 3, "world": 4},
+            unk_token="[UNK]",
+        )
+    )
+    tokenizer.pre_tokenizer = pre_tokenizers.Whitespace()
+    tokenizer.add_special_tokens(
+        [AddedToken("[CLS]", special=True), AddedToken("[SEP]", special=True)]
+    )
+    tokenizer.post_processor = processors.TemplateProcessing(
+        single="[CLS] $A [SEP]",
+        pair="[CLS] $A [SEP] $B:1 [SEP]:1",
+        special_tokens=[("[CLS]", 1), ("[SEP]", 2)],
+    )
+    tokenizer.enable_truncation(max_length=512)
+    return tokenizer
+
+
+class _FakeModel:
+    def __init__(self, tokenizer):
+        self.tokenizer = tokenizer
+        self.inference_ids = []
+
+    def embed(self, texts, batch_size, parallel):
+        assert parallel is None
+        for batch_start in range(0, len(texts), batch_size):
+            batch = texts[batch_start : batch_start + batch_size]
+            self.inference_ids.extend(
+                [encoding.ids for encoding in self.tokenizer.encode_batch(batch)]
+            )
+            for _ in batch:
+                yield np.ones(embeddings.BGE_EMBEDDING_DIMENSION, dtype=np.float32)
+
+
+class _FakeTextEmbedding:
+    def __init__(self, tokenizer):
+        self.model_name = embeddings.BGE_MODEL_NAME
+        self.model = _FakeModel(tokenizer)
+        self.embedding_size = embeddings.BGE_EMBEDDING_DIMENSION
+
+    def embed(self, texts, batch_size, parallel):
+        yield from self.model.embed(texts, batch_size, parallel)
+
+
+@pytest.mark.parametrize(
+    ("allow_download", "expected_local_files_only"),
+    [(False, True), (True, False)],
+)
+def test_loader_requires_explicit_download_and_shares_inference_tokenizer(
+    monkeypatch,
+    allow_download,
+    expected_local_files_only,
+):
+    tokenizer = _tokenizer()
+    fake_embedding = _FakeTextEmbedding(tokenizer)
+    kwargs = {}
+
+    def fake_text_embedding(**options):
+        kwargs.update(options)
+        return fake_embedding
+
+    monkeypatch.setattr(embeddings, "TextEmbedding", fake_text_embedding)
+    encoder = embeddings.load_bge_encoder(allow_download=allow_download)
+
+    assert kwargs["local_files_only"] is expected_local_files_only
+    assert encoder.tokenizer.native_tokenizer is fake_embedding.model.tokenizer
+    assert encoder.tokenizer.max_length == 512
+
+    chunks = chunk_document(
+        document_id=1,
+        revision_id=1,
+        source_path="test.txt",
+        text="hello world",
+        media_type="text/plain",
+        config=ChunkingConfig(max_tokens=10, overlap_tokens=0),
+        tokenizer=encoder.tokenizer,
+    )
+    vectors = encoder.embed_texts([chunks[0].text])
+
+    expected_ids = tokenizer.encode("hello world").ids
+    assert fake_embedding.model.inference_ids == [expected_ids]
+    assert chunks[0].token_count == len(expected_ids)
+    assert vectors.shape == (1, embeddings.BGE_EMBEDDING_DIMENSION)
+
+
+def test_encoder_rejects_text_that_would_be_truncated_before_inference(monkeypatch):
+    tokenizer = _tokenizer()
+    fake_embedding = _FakeTextEmbedding(tokenizer)
+    monkeypatch.setattr(
+        embeddings,
+        "TextEmbedding",
+        lambda **_options: fake_embedding,
+    )
+    encoder = embeddings.load_bge_encoder()
+
+    with pytest.raises(ValueError, match="450-token embedding limit"):
+        encoder.embed_texts(["hello " * 500])
+
+    assert fake_embedding.model.inference_ids == []
+
+
+def test_encoder_rejects_replaced_inference_tokenizer(monkeypatch):
+    tokenizer = _tokenizer()
+    fake_embedding = _FakeTextEmbedding(tokenizer)
+    monkeypatch.setattr(
+        embeddings,
+        "TextEmbedding",
+        lambda **_options: fake_embedding,
+    )
+    encoder = embeddings.load_bge_encoder()
+    fake_embedding.model.tokenizer = _tokenizer()
+
+    with pytest.raises(RuntimeError, match="tokenizer changed"):
+        encoder.embed_texts(["hello"])
