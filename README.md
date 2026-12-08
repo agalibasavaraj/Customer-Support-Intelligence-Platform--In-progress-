@@ -267,3 +267,31 @@ an already available query vector. It loads only that model's stored embeddings
 and returns the ranker's scored chunk records with their provenance. The
 session must be fresh and idle; an unknown model raises `LookupError`, while a
 known model with no embeddings returns an empty tuple.
+
+## In-memory retrieval evaluation (M2.3.4)
+
+`evaluate_in_memory(...)` in `customer_support_intelligence.rag.evaluation`
+accepts explicitly fictional documents, exhaustively judged synthetic queries,
+and an injected text embedder. It computes macro Precision@K, Recall@K, and
+MRR@K over answerable queries; for queries judged to have no relevant chunk, it
+reports result-presence and top-similarity diagnostics separately, without
+claiming the ranker can abstain. Precision@K divides by K (including missing
+result slots), Recall@K divides by the exhaustive relevant-chunk count, and
+queries with no relevant chunks do not enter answerable metric averages.
+
+The fictional-data notice is display metadata on temporary chunk records and
+is included in the corpus and judgment fingerprints; it is not sent to the
+embedder. The evaluator itself does not load a model, open a database, write
+files, or persist embeddings. An injected embedder may have external side
+effects, so callers are responsible for its configuration and behavior.
+Callers must also record its model name, revision, and embedding-library
+version. Synthetic chunk character counts include the notice;
+`token_count=0` means token counts are unmeasured in this evaluation path.
+Zero vectors are allowed and receive similarity `0.0`, matching the shared
+ranker's contract.
+
+This first evaluation uses a shared text-embedding method for queries and
+documents; it does not establish whether query-specific preprocessing would
+improve retrieval. No acceptance threshold is defined. Synthetic results are
+not evidence of production banking-policy retrieval quality and must never be
+treated as approved banking knowledge.
