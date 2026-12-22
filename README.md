@@ -1,11 +1,168 @@
-# Customer Support Intelligence — Phase 1 and Knowledge Ingestion M1
+# Customer Support Intelligence Platform
 
-Phase 1 ingests the official Banking77 train/test CSV files, validates and
-cleans utterances without changing their source text, persists them to SQLite,
-and trains a reproducible TF-IDF + Logistic Regression classifier. It does not
-include an API, embeddings, vector search, RAG, or LLM integration.
+A full-stack support operations application. A React dashboard
+submits customer messages to a FastAPI service that:
 
-## Requirements
+1. classifies the intent with the existing reproducible Banking77 model,
+2. creates a FastEmbed query vector,
+3. retrieves ranked knowledge with the existing cosine-similarity implementation,
+4. requests a concise Google Gemini response grounded only in retrieved chunks
+   or explicitly abstains, and
+5. persists the ticket, confidence, evidence, status, and agent notes.
+
+The UI includes a functional ticket queue, dashboard metrics, separate intent
+classification and source-relevance measures, source inspection, and status
+management. Gemini is called only after relevant persisted evidence is found.
+Generated source IDs are validated against the retrieved chunks, and weak
+evidence produces an escalation message without a provider call.
+
+## Application quick start
+
+Requirements:
+
+- Python 3.11
+- Node.js 24 or a current Node.js LTS
+- A trained classifier at `models\1.0.1.joblib` (or run the training commands
+  below)
+- The pinned FastEmbed BGE model in the local cache
+- A backend-only `GEMINI_API_KEY` for generated responses
+
+Install backend dependencies and apply the database schema:
+
+```powershell
+uv sync --locked --extra dev
+uv run alembic upgrade head
+uv run csi index-knowledge-base
+```
+
+The bundled `knowledge_base\demo\` documents are explicitly fictional and
+non-authoritative. The index command safely reads Markdown/text files,
+deterministically chunks and embeds them, and persists the vectors. Re-running
+it does not duplicate unchanged document revisions, chunks, or embeddings. Set
+`CSI_ALLOW_EMBEDDING_DOWNLOAD=true` only when intentionally permitting download
+of the pinned embedding model. Application retrieval uses only the latest
+revision of each document; if that revision has not been embedded, older
+revisions are not used. Removing a source file does not remove its existing
+database records.
+
+Set `GEMINI_API_KEY` in the ignored project-root `.env` file or the backend
+process environment (never in React or a `VITE_*` variable). Process environment
+variables take precedence over `.env`. Then start the API:
+
+```powershell
+uv run uvicorn customer_support_intelligence.api.main:app --reload --port 8000
+```
+
+In another terminal, start the frontend:
+
+```powershell
+Set-Location frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173`. The Vite development server proxies `/api` to the
+FastAPI process. The tracked demo corpus is explicitly fictional and
+non-authoritative; it exists to make the semantic workflow demonstrable without
+exposing or mixing CFPB complaint analytics into the banking retrieval corpus.
+If the key is not configured, evidence-qualified requests return an explicit
+configuration error; no generated-response fallback is fabricated. Queries
+below the retrieval threshold abstain before any Gemini request.
+The default relevance threshold of 0.66 was checked against a small set of
+fictional queries for the bundled demo corpus. It is not a guarantee of
+answerability; re-evaluate and configure it for any other corpus. Similarity
+alone can admit unsupported requests or reject supported ones.
+The backend allows up to two Gemini attempts for transient server and
+connection errors, using a 90-second per-attempt HTTP timeout by default.
+Invalid requests and credentials are not retried. The Nginx proxy waits up to
+270 seconds for backend activity; the ticket submission in the browser times
+out after 300 seconds. A timeout does not guarantee that a ticket was not
+created, so refresh the queue before retrying.
+
+If no BGE model is cached, either run the verified download utility or opt into
+its pinned first-use download with `CSI_ALLOW_EMBEDDING_DOWNLOAD=true`:
+
+```powershell
+uv run --extra dev python -m customer_support_intelligence.rag.verify_bge_model --download
+```
+
+## Demo walkthrough
+
+1. Start the API and frontend as described above, then open the dashboard.
+2. Submit `I lost my debit card. How can I freeze it?`. When Gemini is
+   available, review the generated draft, cited source links, and saved ticket.
+3. Submit `How do I repair a spacecraft reactor on Mars?`. With the default
+   demo threshold, the assistant abstains and saves a ticket for human review.
+4. Open a ticket, inspect its evidence, add agent notes, and update its status.
+
+The demo documents are fictional. Provider failures are reported rather than
+replaced with fabricated responses. A passing demo requires a real Gemini
+response; unit tests with mocked provider responses do not establish that.
+
+## API surface
+
+- `GET /api/health` — database readiness
+- `POST /api/analyze` — classify and retrieve a grounded draft without creating
+  a ticket
+- `POST /api/tickets` — analyze and persist a support ticket
+- `GET /api/tickets` — list/filter tickets
+- `GET /api/tickets/{id}` — retrieve a ticket
+- `PATCH /api/tickets/{id}` — update ticket status or agent notes
+- `GET /api/dashboard` — aggregate operational metrics
+
+Set `CSI_API_KEY` in production to require an `X-API-Key` header. CORS origins,
+retrieval thresholds, model version, database URL, and cache behavior are
+configured through the process environment documented in [.env.example](.env.example).
+
+## Docker quick start
+
+The Compose stack provides PostgreSQL, FastAPI, and an Nginx-hosted production
+frontend:
+
+```powershell
+docker compose up --build
+```
+
+Open `http://localhost:3000`. On first startup the backend applies migrations,
+downloads the pinned official Banking77 data when no managed model is present,
+trains the reproducible classifier, then indexes the bundled fictional
+knowledge documents. Set `GEMINI_API_KEY` in the environment used by Compose.
+Named volumes retain PostgreSQL, model artifacts, source data, and the
+embedding cache. The Compose credentials are development-only;
+replace them and set `CSI_API_KEY` for any shared deployment.
+
+## Full-stack architecture
+
+```text
+React + TypeScript
+        │ /api
+        ▼
+FastAPI validation / security / ticket endpoints
+        ├── scikit-learn intent classifier
+        ├── FastEmbed query encoder
+        ├── persisted FastEmbed vector retrieval
+        ├── Google Gemini Flash (retrieved chunks as sole factual context)
+        ├── explicit abstention on weak evidence
+        └── SQLAlchemy → SQLite locally / PostgreSQL in Compose
+```
+
+## Verification
+
+Run the complete backend and frontend checks:
+
+```powershell
+uv run --extra dev pytest
+Set-Location frontend
+npm run test
+npm run build
+```
+
+Practical AI-quality checks cover retrieval Precision@K, Recall@K, MRR@K,
+source attribution, confidence, and abstention. Restricted final-holdout
+evaluation remains outside normal development and the application does not
+read, fingerprint, freeze, or use that material.
+
+## Legacy pipeline requirements
 
 - Windows (or another supported platform)
 - Python 3.11
@@ -21,7 +178,8 @@ uv sync --locked --extra dev
 
 `uv.lock` pins the resolved dependency graph. `uv sync` installs into the
 project-local `.venv`; no global Python packages are needed. `.env.example`
-contains only safe local defaults and is not loaded automatically. Put
+contains only safe local defaults. The backend reads the project-root `.env`
+when present, without overriding process environment variables. Put
 credentials only in an untracked local environment file or process environment.
 
 Before creating commits, scan the working directory for secrets:
@@ -45,13 +203,17 @@ csi ingest
 
 ## Knowledge document ingestion (M1)
 
-Place one `.txt` or `.md` file at a time under
-`data/raw/knowledge_base/`, then pass its relative path to the CLI:
+Place `.txt` or `.md` files under the configured knowledge root
+(`CSI_KNOWLEDGE_BASE_DIR`, default `knowledge_base\`), then index the directory:
 
 ```powershell
-New-Item -ItemType Directory -Force data\raw\knowledge_base
-csi ingest-document cards\card_blocked.md
+uv run csi index-knowledge-base
 ```
+
+`csi ingest-document <relative-path>` remains available for safe document
+ingestion without chunking or embedding. Gemini configuration is documented
+in [.env.example](.env.example); the API key must be provided only to backend
+processes.
 
 Ingestion leaves source files unchanged, accepts strict UTF-8 (with or without
 a UTF-8 BOM), and rejects empty files, unsupported extensions, files over
@@ -100,7 +262,9 @@ forward progress, and omitted when no safe whitespace boundary exists. Chunk
 records do not include source offsets, so repeated text can make a visible
 suffix/prefix match appear longer than the actual positional overlap. Adding
 offsets is deferred to a future provenance enhancement. Model token limits will
-need separate handling when embeddings are introduced.
+need separate handling for other embedding models; the production indexer
+uses the pinned FastEmbed tokenizer and a 450-token maximum chunk size with
+40-token overlap.
 
 Train from the official training split only. Training creates a stratified
 validation split from that training data and records its seed and configuration:

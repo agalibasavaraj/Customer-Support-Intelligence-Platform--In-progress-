@@ -1,0 +1,818 @@
+{
+  "metadata": {
+    "schema_version": "m2.3.5-fictional-evaluation-v1",
+    "synthetic": true,
+    "authority_status": "non-authoritative",
+    "display_notice": "FICTIONAL TEST CONTENT ? NON-AUTHORITATIVE; NOT REAL BANKING GUIDANCE.",
+    "notice_in_text": false,
+    "independent_human_audit_status": "pending",
+    "split": "development"
+  },
+  "queries": [
+    {
+      "query_id": "DEV-AC-Q001",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-AC-ANS-F01",
+      "text": "What panel label is recorded for access marker AC-E01?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-AC-Q002",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-AC-ANS-F02",
+      "text": "What panel label is recorded for access marker AC-E02?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-AC-Q003",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "paraphrase",
+      "family_id": "DEV-AC-ANS-F01",
+      "text": "For access marker AC-E01, which panel label appears in its record?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-AC-Q004",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "two_cue",
+      "family_id": "DEV-AC-ANS-F03",
+      "text": "Within the account access and session status index, what panel label belongs to access marker AC-E07?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-AC-Q005",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "multi_chunk",
+      "family_id": "DEV-AC-ANS-F04",
+      "text": "Compare access marker AC-E09 with access marker AC-E13: what panel label value is listed for each?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C03",
+        "AC-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-AC-Q006",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "missing_concept",
+      "family_id": "DEV-AC-UNANS-F01",
+      "text": "What does qzv-ac-dev-01 mean in the account access and session status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-AC-Q007",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "missing_concept",
+      "family_id": "DEV-AC-UNANS-F02",
+      "text": "Which value belongs to the absent field xyl-ac-dev-02 in the account access and session status index?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-AC-Q008",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-AC-UNANS-F03",
+      "text": "What panel label is listed for access marker AC-UNLISTED-D01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-AC-Q009",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-AC-UNANS-F04",
+      "text": "Which record value is assigned to access marker AC-UNLISTED-D02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-AC-Q010",
+      "split": "development",
+      "topic_id": "account_access",
+      "query_type": "unsupported_combination",
+      "family_id": "DEV-AC-UNANS-F05",
+      "text": "Which single record combines panel label violet-raft with face glyph cobalt-moth from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q001",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-CD-ANS-F01",
+      "text": "What face glyph is recorded for card marker CD-E01?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q002",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-CD-ANS-F02",
+      "text": "What face glyph is recorded for card marker CD-E02?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q003",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "paraphrase",
+      "family_id": "DEV-CD-ANS-F01",
+      "text": "For card marker CD-E01, which face glyph appears in its record?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q004",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "two_cue",
+      "family_id": "DEV-CD-ANS-F03",
+      "text": "Within the card lifecycle and status index, what face glyph belongs to card marker CD-E07?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q005",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "multi_chunk",
+      "family_id": "DEV-CD-ANS-F04",
+      "text": "Compare card marker CD-E09 with card marker CD-E13: what face glyph value is listed for each?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C03",
+        "CD-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q006",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "missing_concept",
+      "family_id": "DEV-CD-UNANS-F01",
+      "text": "What does qzv-cd-dev-01 mean in the card lifecycle and status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q007",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "missing_concept",
+      "family_id": "DEV-CD-UNANS-F02",
+      "text": "Which value belongs to the absent field xyl-cd-dev-02 in the card lifecycle and status index?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q008",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-CD-UNANS-F03",
+      "text": "What face glyph is listed for card marker CD-UNLISTED-D01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q009",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-CD-UNANS-F04",
+      "text": "Which record value is assigned to card marker CD-UNLISTED-D02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-CD-Q010",
+      "split": "development",
+      "topic_id": "card_status",
+      "query_type": "unsupported_combination",
+      "family_id": "DEV-CD-UNANS-F05",
+      "text": "Which single record combines face glyph cobalt-moth with receipt sigil amber-loop from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q001",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-PM-ANS-F01",
+      "text": "What receipt sigil is recorded for transfer token PM-E01?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q002",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-PM-ANS-F02",
+      "text": "What receipt sigil is recorded for transfer token PM-E02?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q003",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "paraphrase",
+      "family_id": "DEV-PM-ANS-F01",
+      "text": "For transfer token PM-E01, which receipt sigil appears in its record?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q004",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "two_cue",
+      "family_id": "DEV-PM-ANS-F03",
+      "text": "Within the payment and transfer status index, what receipt sigil belongs to transfer token PM-E07?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q005",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "multi_chunk",
+      "family_id": "DEV-PM-ANS-F04",
+      "text": "Compare transfer token PM-E09 with transfer token PM-E13: what receipt sigil value is listed for each?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C03",
+        "PM-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q006",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "missing_concept",
+      "family_id": "DEV-PM-UNANS-F01",
+      "text": "What does qzv-pm-dev-01 mean in the payment and transfer status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q007",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "missing_concept",
+      "family_id": "DEV-PM-UNANS-F02",
+      "text": "Which value belongs to the absent field xyl-pm-dev-02 in the payment and transfer status index?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q008",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-PM-UNANS-F03",
+      "text": "What receipt sigil is listed for transfer token PM-UNLISTED-D01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q009",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-PM-UNANS-F04",
+      "text": "Which record value is assigned to transfer token PM-UNLISTED-D02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PM-Q010",
+      "split": "development",
+      "topic_id": "payment_status",
+      "query_type": "unsupported_combination",
+      "family_id": "DEV-PM-UNANS-F05",
+      "text": "Which single record combines receipt sigil amber-loop with contact pennant teal-kite from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q001",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-PR-ANS-F01",
+      "text": "What contact pennant is recorded for profile key PR-E01?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q002",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-PR-ANS-F02",
+      "text": "What contact pennant is recorded for profile key PR-E02?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q003",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "paraphrase",
+      "family_id": "DEV-PR-ANS-F01",
+      "text": "For profile key PR-E01, which contact pennant appears in its record?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q004",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "two_cue",
+      "family_id": "DEV-PR-ANS-F03",
+      "text": "Within the profile and contact-record status index, what contact pennant belongs to profile key PR-E07?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q005",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "multi_chunk",
+      "family_id": "DEV-PR-ANS-F04",
+      "text": "Compare profile key PR-E09 with profile key PR-E13: what contact pennant value is listed for each?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C03",
+        "PR-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q006",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "missing_concept",
+      "family_id": "DEV-PR-UNANS-F01",
+      "text": "What does qzv-pr-dev-01 mean in the profile and contact-record status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q007",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "missing_concept",
+      "family_id": "DEV-PR-UNANS-F02",
+      "text": "Which value belongs to the absent field xyl-pr-dev-02 in the profile and contact-record status index?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q008",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-PR-UNANS-F03",
+      "text": "What contact pennant is listed for profile key PR-UNLISTED-D01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q009",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-PR-UNANS-F04",
+      "text": "Which record value is assigned to profile key PR-UNLISTED-D02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-PR-Q010",
+      "split": "development",
+      "topic_id": "profile_contact",
+      "query_type": "unsupported_combination",
+      "family_id": "DEV-PR-UNANS-F05",
+      "text": "Which single record combines contact pennant teal-kite with queue tint scarlet-pond from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q001",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-SC-ANS-F01",
+      "text": "What queue tint is recorded for case badge SC-E01?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q002",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "direct_lookup",
+      "family_id": "DEV-SC-ANS-F02",
+      "text": "What queue tint is recorded for case badge SC-E02?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q003",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "paraphrase",
+      "family_id": "DEV-SC-ANS-F01",
+      "text": "For case badge SC-E01, which queue tint appears in its record?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q004",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "two_cue",
+      "family_id": "DEV-SC-ANS-F03",
+      "text": "Within the support case and service-request tracking index, what queue tint belongs to case badge SC-E07?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q005",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "multi_chunk",
+      "family_id": "DEV-SC-ANS-F04",
+      "text": "Compare case badge SC-E09 with case badge SC-E13: what queue tint value is listed for each?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C03",
+        "SC-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q006",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "missing_concept",
+      "family_id": "DEV-SC-UNANS-F01",
+      "text": "What does qzv-sc-dev-01 mean in the support case and service-request tracking records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q007",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "missing_concept",
+      "family_id": "DEV-SC-UNANS-F02",
+      "text": "Which value belongs to the absent field xyl-sc-dev-02 in the support case and service-request tracking index?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q008",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-SC-UNANS-F03",
+      "text": "What queue tint is listed for case badge SC-UNLISTED-D01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q009",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "missing_state_or_value",
+      "family_id": "DEV-SC-UNANS-F04",
+      "text": "Which record value is assigned to case badge SC-UNLISTED-D02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "DEV-SC-Q010",
+      "split": "development",
+      "topic_id": "support_case",
+      "query_type": "unsupported_combination",
+      "family_id": "DEV-SC-UNANS-F05",
+      "text": "Which single record combines queue tint scarlet-pond with panel label violet-raft from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    }
+  ]
+}

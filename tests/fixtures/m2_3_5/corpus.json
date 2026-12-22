@@ -1,0 +1,214 @@
+{
+  "metadata": {
+    "schema_version": "m2.3.5-fictional-evaluation-v1",
+    "synthetic": true,
+    "authority_status": "non-authoritative",
+    "display_notice": "FICTIONAL TEST CONTENT ? NON-AUTHORITATIVE; NOT REAL BANKING GUIDANCE.",
+    "notice_in_text": false,
+    "independent_human_audit_status": "pending"
+  },
+  "topics": [
+    {
+      "topic_id": "account_access",
+      "title": "account access and session status"
+    },
+    {
+      "topic_id": "card_status",
+      "title": "card lifecycle and status"
+    },
+    {
+      "topic_id": "payment_status",
+      "title": "payment and transfer status"
+    },
+    {
+      "topic_id": "profile_contact",
+      "title": "profile and contact-record status"
+    },
+    {
+      "topic_id": "support_case",
+      "title": "support case and service-request tracking"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "AC-C01",
+      "topic_id": "account_access",
+      "text": "Access marker AC-E01 has panel label violet-raft; Access marker AC-E02 has panel label copper-orbit; Access marker AC-E03 has panel label mint-lantern; Access marker AC-E04 has panel label silver-petal.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "AC-C02",
+      "topic_id": "account_access",
+      "text": "Access marker AC-E05 has panel label amber-pine; Access marker AC-E06 has panel label teal-comet; Access marker AC-E07 has panel label plum-kite; Access marker AC-E08 has panel label ivory-drift.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "AC-C03",
+      "topic_id": "account_access",
+      "text": "Access marker AC-E09 has panel label coral-thimble; Access marker AC-E10 has panel label indigo-marble; Access marker AC-E11 has panel label ochre-ripple; Access marker AC-E12 has panel label lilac-echo.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "AC-C04",
+      "topic_id": "account_access",
+      "text": "Access marker AC-E13 has panel label jade-parcel; Access marker AC-E14 has panel label brass-willow; Access marker AC-E15 has panel label scarlet-mosaic; Access marker AC-E16 has panel label azure-puzzle.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "CD-C01",
+      "topic_id": "card_status",
+      "text": "Card marker CD-E01 has face glyph cobalt-moth; Card marker CD-E02 has face glyph ochre-cloud; Card marker CD-E03 has face glyph lilac-fern; Card marker CD-E04 has face glyph brass-comet.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "CD-C02",
+      "topic_id": "card_status",
+      "text": "Card marker CD-E05 has face glyph teal-thimble; Card marker CD-E06 has face glyph plum-island; Card marker CD-E07 has face glyph silver-orchid; Card marker CD-E08 has face glyph coral-clock.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "CD-C03",
+      "topic_id": "card_status",
+      "text": "Card marker CD-E09 has face glyph amber-velvet; Card marker CD-E10 has face glyph indigo-parcel; Card marker CD-E11 has face glyph jade-sundial; Card marker CD-E12 has face glyph ivory-kite.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "CD-C04",
+      "topic_id": "card_status",
+      "text": "Card marker CD-E13 has face glyph scarlet-orbit; Card marker CD-E14 has face glyph mint-cascade; Card marker CD-E15 has face glyph violet-marble; Card marker CD-E16 has face glyph copper-petal.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "PM-C01",
+      "topic_id": "payment_status",
+      "text": "Transfer token PM-E01 has receipt sigil amber-loop; Transfer token PM-E02 has receipt sigil indigo-sail; Transfer token PM-E03 has receipt sigil coral-orbit; Transfer token PM-E04 has receipt sigil jade-whistle.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "PM-C02",
+      "topic_id": "payment_status",
+      "text": "Transfer token PM-E05 has receipt sigil violet-thimble; Transfer token PM-E06 has receipt sigil brass-river; Transfer token PM-E07 has receipt sigil mint-planet; Transfer token PM-E08 has receipt sigil copper-lark.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "PM-C03",
+      "topic_id": "payment_status",
+      "text": "Transfer token PM-E09 has receipt sigil silver-puzzle; Transfer token PM-E10 has receipt sigil ochre-fern; Transfer token PM-E11 has receipt sigil teal-parcel; Transfer token PM-E12 has receipt sigil lilac-cloud.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "PM-C04",
+      "topic_id": "payment_status",
+      "text": "Transfer token PM-E13 has receipt sigil ivory-ripple; Transfer token PM-E14 has receipt sigil scarlet-clock; Transfer token PM-E15 has receipt sigil plum-cascade; Transfer token PM-E16 has receipt sigil cobalt-petal.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "PR-C01",
+      "topic_id": "profile_contact",
+      "text": "Profile key PR-E01 has contact pennant teal-kite; Profile key PR-E02 has contact pennant plum-river; Profile key PR-E03 has contact pennant ivory-ember; Profile key PR-E04 has contact pennant lemon-moss.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "PR-C02",
+      "topic_id": "profile_contact",
+      "text": "Profile key PR-E05 has contact pennant cobalt-parcel; Profile key PR-E06 has contact pennant coral-sundial; Profile key PR-E07 has contact pennant amber-island; Profile key PR-E08 has contact pennant violet-clock.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "PR-C03",
+      "topic_id": "profile_contact",
+      "text": "Profile key PR-E09 has contact pennant jade-thimble; Profile key PR-E10 has contact pennant silver-velvet; Profile key PR-E11 has contact pennant ochre-petal; Profile key PR-E12 has contact pennant mint-orbit.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "PR-C04",
+      "topic_id": "profile_contact",
+      "text": "Profile key PR-E13 has contact pennant brass-fern; Profile key PR-E14 has contact pennant indigo-cascade; Profile key PR-E15 has contact pennant scarlet-lark; Profile key PR-E16 has contact pennant copper-puzzle.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "SC-C01",
+      "topic_id": "support_case",
+      "text": "Case badge SC-E01 has queue tint scarlet-pond; Case badge SC-E02 has queue tint azure-thimble; Case badge SC-E03 has queue tint silver-lark; Case badge SC-E04 has queue tint amber-willow.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "SC-C02",
+      "topic_id": "support_case",
+      "text": "Case badge SC-E05 has queue tint copper-sundial; Case badge SC-E06 has queue tint jade-clock; Case badge SC-E07 has queue tint plum-puzzle; Case badge SC-E08 has queue tint teal-velvet.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "SC-C03",
+      "topic_id": "support_case",
+      "text": "Case badge SC-E09 has queue tint lilac-parcel; Case badge SC-E10 has queue tint brass-island; Case badge SC-E11 has queue tint violet-cascade; Case badge SC-E12 has queue tint coral-fern.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "chunk_id": "SC-C04",
+      "topic_id": "support_case",
+      "text": "Case badge SC-E13 has queue tint indigo-moss; Case badge SC-E14 has queue tint ochre-kite; Case badge SC-E15 has queue tint mint-river; Case badge SC-E16 has queue tint cobalt-orbit.",
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    }
+  ]
+}

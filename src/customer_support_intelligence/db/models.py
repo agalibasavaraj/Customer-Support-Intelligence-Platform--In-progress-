@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -319,4 +320,54 @@ class ChunkEmbeddingRecord(Base):
 
     chunk: Mapped[KnowledgeChunkRecord] = relationship(back_populates="embeddings")
     model: Mapped[EmbeddingModelRecord] = relationship(back_populates="embeddings")
+
+
+class SupportTicketRecord(Base):
+    __tablename__ = "support_tickets"
+    __table_args__ = (
+        CheckConstraint(
+            "length(trim(query)) > 0", name="ck_support_ticket_query_nonblank"
+        ),
+        CheckConstraint(
+            "length(trim(intent)) > 0", name="ck_support_ticket_intent_nonblank"
+        ),
+        CheckConstraint(
+            "status IN ('open', 'in_progress', 'resolved')",
+            name="ck_support_ticket_status",
+        ),
+        CheckConstraint(
+            "classification_confidence >= 0 AND classification_confidence <= 1",
+            name="ck_support_ticket_classification_confidence",
+        ),
+        CheckConstraint(
+            "answer_confidence >= 0 AND answer_confidence <= 1",
+            name="ck_support_ticket_answer_confidence",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    query: Mapped[str] = mapped_column(Text, nullable=False)
+    intent: Mapped[str] = mapped_column(String(100), nullable=False)
+    classification_confidence: Mapped[float] = mapped_column(nullable=False)
+    answer: Mapped[str] = mapped_column(Text, nullable=False)
+    answer_confidence: Mapped[float] = mapped_column(nullable=False)
+    abstained: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    retrieval_mode: Mapped[str] = mapped_column(
+        String(40), nullable=False, default="demo-semantic"
+    )
+    generation_mode: Mapped[str] = mapped_column(
+        String(40), nullable=False, default="retrieval-assisted"
+    )
+    citations_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    sources_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    status: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="open", index=True
+    )
+    agent_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now, index=True
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now, onupdate=utc_now
+    )
 

@@ -13,6 +13,9 @@ from customer_support_intelligence.config import (
     Settings,
 )
 from customer_support_intelligence.data.ingestion import ingest_banking77_files
+from customer_support_intelligence.data.knowledge_indexing import (
+    index_knowledge_base,
+)
 from customer_support_intelligence.data.knowledge_ingestion import (
     KnowledgeDocumentError,
     ingest_knowledge_document,
@@ -38,6 +41,7 @@ from customer_support_intelligence.ml.artifacts import (
 )
 from customer_support_intelligence.ml.predict import load_model, predict_intent
 from customer_support_intelligence.ml.train import train_model
+from customer_support_intelligence.rag.embeddings import load_bge_encoder
 
 
 def _parse_model_version(value: str) -> str:
@@ -92,6 +96,10 @@ def _build_parser() -> argparse.ArgumentParser:
     document_parser.add_argument(
         "source_path",
         help="Path relative to data/raw/knowledge_base",
+    )
+    commands.add_parser(
+        "index-knowledge-base",
+        help="Chunk, embed, and persist Markdown/text documents from the configured knowledge root",
     )
 
     train_parser = commands.add_parser("train", help="Train from the official training split")
@@ -170,6 +178,27 @@ def _ingest_document(settings: Settings, source_path: str) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(summary.__dict__, indent=2, sort_keys=True))
+    return 0
+
+
+def _index_knowledge_base(settings: Settings) -> int:
+    factory = create_session_factory(settings.database_url)
+    encoder = load_bge_encoder(
+        allow_download=settings.allow_embedding_download,
+        cache_dir=settings.fastembed_cache_dir,
+    )
+    results = index_knowledge_base(
+        factory,
+        settings.knowledge_base_dir,
+        encoder,
+    )
+    print(
+        json.dumps(
+            [result.__dict__ for result in results],
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0
 
 
@@ -331,6 +360,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _ingest(settings)
     if args.command == "ingest-document":
         return _ingest_document(settings, args.source_path)
+    if args.command == "index-knowledge-base":
+        return _index_knowledge_base(settings)
     if args.command == "train":
         return _train(
             settings,

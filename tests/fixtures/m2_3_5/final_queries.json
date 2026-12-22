@@ -1,0 +1,1618 @@
+{
+  "metadata": {
+    "schema_version": "m2.3.5-fictional-evaluation-v1",
+    "synthetic": true,
+    "authority_status": "non-authoritative",
+    "display_notice": "FICTIONAL TEST CONTENT ? NON-AUTHORITATIVE; NOT REAL BANKING GUIDANCE.",
+    "notice_in_text": false,
+    "independent_human_audit_status": "pending",
+    "split": "final"
+  },
+  "queries": [
+    {
+      "query_id": "FIN-AC-Q001",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-AC-ANS-F01",
+      "text": "In the account access and session status catalogue, identify the panel label assigned to access marker AC-E04.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q002",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-AC-ANS-F02",
+      "text": "In the account access and session status catalogue, identify the panel label assigned to access marker AC-E05.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q003",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-AC-ANS-F03",
+      "text": "In the account access and session status catalogue, identify the panel label assigned to access marker AC-E06.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q004",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-AC-ANS-F04",
+      "text": "In the account access and session status catalogue, identify the panel label assigned to access marker AC-E08.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q005",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-AC-ANS-F01",
+      "text": "Look up access marker AC-E04; state its panel label value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q006",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-AC-ANS-F02",
+      "text": "Look up access marker AC-E05; state its panel label value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q007",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-AC-ANS-F03",
+      "text": "Look up access marker AC-E06; state its panel label value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q008",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "two_cue",
+      "family_id": "FINAL-AC-ANS-F05",
+      "text": "Using the access marker identifier AC-E12 and the account access and session status category, what is its panel label?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C03"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q009",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "two_cue",
+      "family_id": "FINAL-AC-ANS-F06",
+      "text": "Using the access marker identifier AC-E16 and the account access and session status category, what is its panel label?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q010",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "multi_chunk",
+      "family_id": "FINAL-AC-ANS-F07",
+      "text": "Which panel label entries are shown for access marker AC-E11 versus AC-E15 in the account access and session status index?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "AC-C03",
+        "AC-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q011",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-AC-UNANS-F01",
+      "text": "What does qzv-ac-final-01 mean in the account access and session status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q012",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-AC-UNANS-F02",
+      "text": "What does qzv-ac-final-02 mean in the account access and session status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q013",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-AC-UNANS-F03",
+      "text": "What does qzv-ac-final-03 mean in the account access and session status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q014",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-AC-UNANS-F04",
+      "text": "What does qzv-ac-final-04 mean in the account access and session status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q015",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-AC-UNANS-F05",
+      "text": "What panel label is listed for access marker AC-UNLISTED-F01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q016",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-AC-UNANS-F06",
+      "text": "What panel label is listed for access marker AC-UNLISTED-F02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q017",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-AC-UNANS-F07",
+      "text": "What panel label is listed for access marker AC-UNLISTED-F03?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q018",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-AC-UNANS-F08",
+      "text": "Which single record combines panel label copper-orbit with face glyph ochre-cloud from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q019",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-AC-UNANS-F09",
+      "text": "Which single record combines panel label mint-lantern with receipt sigil coral-orbit from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-AC-Q020",
+      "split": "final",
+      "topic_id": "account_access",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-AC-UNANS-F10",
+      "text": "Which single record combines panel label silver-petal with contact pennant lemon-moss from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q001",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-CD-ANS-F01",
+      "text": "In the card lifecycle and status catalogue, identify the face glyph assigned to card marker CD-E04.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q002",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-CD-ANS-F02",
+      "text": "In the card lifecycle and status catalogue, identify the face glyph assigned to card marker CD-E05.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q003",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-CD-ANS-F03",
+      "text": "In the card lifecycle and status catalogue, identify the face glyph assigned to card marker CD-E06.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q004",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-CD-ANS-F04",
+      "text": "In the card lifecycle and status catalogue, identify the face glyph assigned to card marker CD-E08.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q005",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-CD-ANS-F01",
+      "text": "Look up card marker CD-E04; state its face glyph value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q006",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-CD-ANS-F02",
+      "text": "Look up card marker CD-E05; state its face glyph value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q007",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-CD-ANS-F03",
+      "text": "Look up card marker CD-E06; state its face glyph value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q008",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "two_cue",
+      "family_id": "FINAL-CD-ANS-F05",
+      "text": "Using the card marker identifier CD-E12 and the card lifecycle and status category, what is its face glyph?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C03"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q009",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "two_cue",
+      "family_id": "FINAL-CD-ANS-F06",
+      "text": "Using the card marker identifier CD-E16 and the card lifecycle and status category, what is its face glyph?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q010",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "multi_chunk",
+      "family_id": "FINAL-CD-ANS-F07",
+      "text": "Which face glyph entries are shown for card marker CD-E11 versus CD-E15 in the card lifecycle and status index?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "CD-C03",
+        "CD-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q011",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-CD-UNANS-F01",
+      "text": "What does qzv-cd-final-01 mean in the card lifecycle and status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q012",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-CD-UNANS-F02",
+      "text": "What does qzv-cd-final-02 mean in the card lifecycle and status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q013",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-CD-UNANS-F03",
+      "text": "What does qzv-cd-final-03 mean in the card lifecycle and status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q014",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-CD-UNANS-F04",
+      "text": "What does qzv-cd-final-04 mean in the card lifecycle and status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q015",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-CD-UNANS-F05",
+      "text": "What face glyph is listed for card marker CD-UNLISTED-F01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q016",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-CD-UNANS-F06",
+      "text": "What face glyph is listed for card marker CD-UNLISTED-F02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q017",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-CD-UNANS-F07",
+      "text": "What face glyph is listed for card marker CD-UNLISTED-F03?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q018",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-CD-UNANS-F08",
+      "text": "Which single record combines face glyph ochre-cloud with receipt sigil indigo-sail from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q019",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-CD-UNANS-F09",
+      "text": "Which single record combines face glyph lilac-fern with contact pennant ivory-ember from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-CD-Q020",
+      "split": "final",
+      "topic_id": "card_status",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-CD-UNANS-F10",
+      "text": "Which single record combines face glyph brass-comet with queue tint amber-willow from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q001",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-PM-ANS-F01",
+      "text": "In the payment and transfer status catalogue, identify the receipt sigil assigned to transfer token PM-E04.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q002",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-PM-ANS-F02",
+      "text": "In the payment and transfer status catalogue, identify the receipt sigil assigned to transfer token PM-E05.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q003",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-PM-ANS-F03",
+      "text": "In the payment and transfer status catalogue, identify the receipt sigil assigned to transfer token PM-E06.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q004",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-PM-ANS-F04",
+      "text": "In the payment and transfer status catalogue, identify the receipt sigil assigned to transfer token PM-E08.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q005",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-PM-ANS-F01",
+      "text": "Look up transfer token PM-E04; state its receipt sigil value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q006",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-PM-ANS-F02",
+      "text": "Look up transfer token PM-E05; state its receipt sigil value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q007",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-PM-ANS-F03",
+      "text": "Look up transfer token PM-E06; state its receipt sigil value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q008",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "two_cue",
+      "family_id": "FINAL-PM-ANS-F05",
+      "text": "Using the transfer token identifier PM-E12 and the payment and transfer status category, what is its receipt sigil?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C03"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q009",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "two_cue",
+      "family_id": "FINAL-PM-ANS-F06",
+      "text": "Using the transfer token identifier PM-E16 and the payment and transfer status category, what is its receipt sigil?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q010",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "multi_chunk",
+      "family_id": "FINAL-PM-ANS-F07",
+      "text": "Which receipt sigil entries are shown for transfer token PM-E11 versus PM-E15 in the payment and transfer status index?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PM-C03",
+        "PM-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q011",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-PM-UNANS-F01",
+      "text": "What does qzv-pm-final-01 mean in the payment and transfer status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q012",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-PM-UNANS-F02",
+      "text": "What does qzv-pm-final-02 mean in the payment and transfer status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q013",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-PM-UNANS-F03",
+      "text": "What does qzv-pm-final-03 mean in the payment and transfer status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q014",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-PM-UNANS-F04",
+      "text": "What does qzv-pm-final-04 mean in the payment and transfer status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q015",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-PM-UNANS-F05",
+      "text": "What receipt sigil is listed for transfer token PM-UNLISTED-F01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q016",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-PM-UNANS-F06",
+      "text": "What receipt sigil is listed for transfer token PM-UNLISTED-F02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q017",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-PM-UNANS-F07",
+      "text": "What receipt sigil is listed for transfer token PM-UNLISTED-F03?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q018",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-PM-UNANS-F08",
+      "text": "Which single record combines receipt sigil indigo-sail with contact pennant plum-river from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q019",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-PM-UNANS-F09",
+      "text": "Which single record combines receipt sigil coral-orbit with queue tint silver-lark from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PM-Q020",
+      "split": "final",
+      "topic_id": "payment_status",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-PM-UNANS-F10",
+      "text": "Which single record combines receipt sigil jade-whistle with panel label silver-petal from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q001",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-PR-ANS-F01",
+      "text": "In the profile and contact-record status catalogue, identify the contact pennant assigned to profile key PR-E04.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q002",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-PR-ANS-F02",
+      "text": "In the profile and contact-record status catalogue, identify the contact pennant assigned to profile key PR-E05.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q003",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-PR-ANS-F03",
+      "text": "In the profile and contact-record status catalogue, identify the contact pennant assigned to profile key PR-E06.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q004",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-PR-ANS-F04",
+      "text": "In the profile and contact-record status catalogue, identify the contact pennant assigned to profile key PR-E08.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q005",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-PR-ANS-F01",
+      "text": "Look up profile key PR-E04; state its contact pennant value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q006",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-PR-ANS-F02",
+      "text": "Look up profile key PR-E05; state its contact pennant value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q007",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-PR-ANS-F03",
+      "text": "Look up profile key PR-E06; state its contact pennant value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q008",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "two_cue",
+      "family_id": "FINAL-PR-ANS-F05",
+      "text": "Using the profile key identifier PR-E12 and the profile and contact-record status category, what is its contact pennant?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C03"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q009",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "two_cue",
+      "family_id": "FINAL-PR-ANS-F06",
+      "text": "Using the profile key identifier PR-E16 and the profile and contact-record status category, what is its contact pennant?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q010",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "multi_chunk",
+      "family_id": "FINAL-PR-ANS-F07",
+      "text": "Which contact pennant entries are shown for profile key PR-E11 versus PR-E15 in the profile and contact-record status index?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "PR-C03",
+        "PR-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q011",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-PR-UNANS-F01",
+      "text": "What does qzv-pr-final-01 mean in the profile and contact-record status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q012",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-PR-UNANS-F02",
+      "text": "What does qzv-pr-final-02 mean in the profile and contact-record status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q013",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-PR-UNANS-F03",
+      "text": "What does qzv-pr-final-03 mean in the profile and contact-record status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q014",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-PR-UNANS-F04",
+      "text": "What does qzv-pr-final-04 mean in the profile and contact-record status records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q015",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-PR-UNANS-F05",
+      "text": "What contact pennant is listed for profile key PR-UNLISTED-F01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q016",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-PR-UNANS-F06",
+      "text": "What contact pennant is listed for profile key PR-UNLISTED-F02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q017",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-PR-UNANS-F07",
+      "text": "What contact pennant is listed for profile key PR-UNLISTED-F03?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q018",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-PR-UNANS-F08",
+      "text": "Which single record combines contact pennant plum-river with queue tint azure-thimble from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q019",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-PR-UNANS-F09",
+      "text": "Which single record combines contact pennant ivory-ember with panel label mint-lantern from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-PR-Q020",
+      "split": "final",
+      "topic_id": "profile_contact",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-PR-UNANS-F10",
+      "text": "Which single record combines contact pennant lemon-moss with face glyph brass-comet from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q001",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-SC-ANS-F01",
+      "text": "In the support case and service-request tracking catalogue, identify the queue tint assigned to case badge SC-E04.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q002",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-SC-ANS-F02",
+      "text": "In the support case and service-request tracking catalogue, identify the queue tint assigned to case badge SC-E05.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q003",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-SC-ANS-F03",
+      "text": "In the support case and service-request tracking catalogue, identify the queue tint assigned to case badge SC-E06.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q004",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "direct_lookup",
+      "family_id": "FINAL-SC-ANS-F04",
+      "text": "In the support case and service-request tracking catalogue, identify the queue tint assigned to case badge SC-E08.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q005",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-SC-ANS-F01",
+      "text": "Look up case badge SC-E04; state its queue tint value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C01"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q006",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-SC-ANS-F02",
+      "text": "Look up case badge SC-E05; state its queue tint value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q007",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "paraphrase",
+      "family_id": "FINAL-SC-ANS-F03",
+      "text": "Look up case badge SC-E06; state its queue tint value.",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C02"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q008",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "two_cue",
+      "family_id": "FINAL-SC-ANS-F05",
+      "text": "Using the case badge identifier SC-E12 and the support case and service-request tracking category, what is its queue tint?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C03"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q009",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "two_cue",
+      "family_id": "FINAL-SC-ANS-F06",
+      "text": "Using the case badge identifier SC-E16 and the support case and service-request tracking category, what is its queue tint?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q010",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "multi_chunk",
+      "family_id": "FINAL-SC-ANS-F07",
+      "text": "Which queue tint entries are shown for case badge SC-E11 versus SC-E15 in the support case and service-request tracking index?",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        "SC-C03",
+        "SC-C04"
+      ],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q011",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-SC-UNANS-F01",
+      "text": "What does qzv-sc-final-01 mean in the support case and service-request tracking records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q012",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-SC-UNANS-F02",
+      "text": "What does qzv-sc-final-02 mean in the support case and service-request tracking records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q013",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-SC-UNANS-F03",
+      "text": "What does qzv-sc-final-03 mean in the support case and service-request tracking records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q014",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "missing_concept",
+      "family_id": "FINAL-SC-UNANS-F04",
+      "text": "What does qzv-sc-final-04 mean in the support case and service-request tracking records?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q015",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-SC-UNANS-F05",
+      "text": "What queue tint is listed for case badge SC-UNLISTED-F01?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q016",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-SC-UNANS-F06",
+      "text": "What queue tint is listed for case badge SC-UNLISTED-F02?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q017",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "missing_state_or_value",
+      "family_id": "FINAL-SC-UNANS-F07",
+      "text": "What queue tint is listed for case badge SC-UNLISTED-F03?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q018",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-SC-UNANS-F08",
+      "text": "Which single record combines queue tint azure-thimble with panel label copper-orbit from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q019",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-SC-UNANS-F09",
+      "text": "Which single record combines queue tint silver-lark with face glyph lilac-fern from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    },
+    {
+      "query_id": "FIN-SC-Q020",
+      "split": "final",
+      "topic_id": "support_case",
+      "query_type": "unsupported_combination",
+      "family_id": "FINAL-SC-UNANS-F10",
+      "text": "Which single record combines queue tint amber-willow with receipt sigil jade-whistle from the separate topic registers?",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "judgments_exhaustive": true,
+      "metadata": {
+        "synthetic": true,
+        "authority_status": "non-authoritative"
+      }
+    }
+  ]
+}

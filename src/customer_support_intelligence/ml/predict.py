@@ -21,6 +21,12 @@ class LoadedModel:
     artifact_path: Path
 
 
+@dataclass(frozen=True)
+class IntentPrediction:
+    intent: str
+    confidence: float
+
+
 def load_model(model_version: str, model_dir: Path) -> LoadedModel:
     paths = model_artifact_paths(model_dir, model_version)
     if paths.manifest.stat().st_size > 4096:
@@ -80,4 +86,18 @@ def predict_intents(pipeline: Pipeline, texts: Sequence[str]) -> list[str]:
 
 def predict_intent(pipeline: Pipeline, text: str) -> str:
     return predict_intents(pipeline, [text])[0]
+
+
+def predict_intent_with_confidence(pipeline: Pipeline, text: str) -> IntentPrediction:
+    valid_text = _validate_texts([text])[0]
+    if not hasattr(pipeline, "predict_proba"):
+        raise TypeError("Model pipeline does not support probability estimates")
+    probabilities = pipeline.predict_proba([valid_text])
+    if probabilities.shape != (1, len(pipeline.classes_)):
+        raise RuntimeError("Model returned an unexpected probability matrix shape")
+    best_index = int(probabilities[0].argmax())
+    return IntentPrediction(
+        intent=str(pipeline.classes_[best_index]),
+        confidence=float(probabilities[0, best_index]),
+    )
 

@@ -84,14 +84,28 @@ def test_embedding_migration_upgrade_downgrade_and_reupgrade(
     upgraded_tables = _table_names(database_url)
     assert _EMBEDDING_TABLES <= upgraded_tables
     assert "knowledge_document_revisions" in upgraded_tables
+    assert "support_tickets" in upgraded_tables
+    engine = create_engine(database_url)
+    try:
+        ticket_columns = {
+            column["name"]: column
+            for column in inspect(engine).get_columns("support_tickets")
+        }
+    finally:
+        engine.dispose()
+    assert {"generation_mode", "citations_json"} <= ticket_columns.keys()
+    assert ticket_columns["generation_mode"]["nullable"] is False
+    assert ticket_columns["citations_json"]["nullable"] is False
     _assert_embedding_constraints(database_url)
 
     command.downgrade(config, "0003_knowledge_documents")
     downgraded_tables = _table_names(database_url)
     assert _EMBEDDING_TABLES.isdisjoint(downgraded_tables)
     assert "knowledge_document_revisions" in downgraded_tables
+    assert "support_tickets" not in downgraded_tables
 
     command.upgrade(config, "head")
     reupgraded_tables = _table_names(database_url)
     assert _EMBEDDING_TABLES <= reupgraded_tables
+    assert "support_tickets" in reupgraded_tables
     _assert_embedding_constraints(database_url)
